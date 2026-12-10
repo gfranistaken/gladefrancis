@@ -1,38 +1,139 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+// TODO: Replace with your Calendly or Cal.com booking URL when ready
+const bookingUrl = "/contact";
 ---
 
 <BaseLayout
-  title="About - Glade Francis"
-  description="Glade Francis is a software developer in Salt Lake City and the founder of Struxr."
+  title="About — Glade Francis"
+  description="Glade Francis is a Fractional Tech & AI Partner in Salt Lake City with nearly 20 years of hands-on experience across software, IT, hardware, and private AI systems."
 >
-  <section class="px-4 md:px-6 lg:px-6 pt-20 pb-20 lg:pt-36 max-w-2xl">
-    <h1>About</h1>
-    <div class="mt-8 space-y-5 text-[var(--color-text-muted)] text-base leading-relaxed">
+  <section class="px-4 md:px-6 lg:px-8 pt-14 pb-12 lg:pt-28 max-w-3xl">
+    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+      About &middot; Salt Lake City &amp; Remote
+    </p>
+    <h1 class="mt-4 text-[var(--color-text)]">
+      Nearly 20 years of building, fixing, and running real technology.
+    </h1>
+    <p class="mt-5 text-[var(--color-text-body)] text-lg leading-relaxed max-w-2xl">
+      I’m Glade Francis. I’ve been building software, websites, and technical systems in Salt Lake City since 2007 (operating as Struxr). Today, I work as a Fractional Tech &amp; AI Partner for professional services companies and small businesses that want one experienced hand steering their technology.
+    </p>
+  </section>
+
+  <!-- Depth & Background -->
+  <section class="px-4 md:px-6 lg:px-8 py-10 max-w-3xl border-t border-[var(--color-border)]">
+    <h2 class="text-[var(--color-text)]">
+      Hands-on from the hardware up to the AI layer
+    </h2>
+    <div class="mt-4 space-y-4 text-base text-[var(--color-text-body)] leading-relaxed max-w-2xl">
       <p>
-        I'm Glade Francis. I've been building software and web applications in Salt Lake City since 2007. I run a software development shop called Struxr.
+        Most consultants specialize in one narrow slice—marketing websites, basic IT support, or reselling whatever AI tool is trending this month. My background runs much deeper across the whole stack: custom software, IT infrastructure, email and domain systems, hardware, crypto, and hands-on AI engineering.
       </p>
       <p>
-        For most of my career, my core work was client websites, SEO, and small web applications. Building a full-scale software product from scratch required a team and months of runway. Pairing nearly twenty years of software architecture with modern AI tooling changed that math—now I can design, test, and run much larger software systems myself while still doing the web and search work I've done for decades.
+        I don’t just read about AI—I build and run my own local AI and inference systems on dedicated hardware. For a business owner, that matters for two simple reasons: I can separate practical automation from expensive hype, and I actually understand data privacy, security, and guardrails—especially when your team handles sensitive client records.
       </p>
       <p>
-        There's a popular take right now that SaaS is dead. I don't buy it. Big, one-size-fits-all SaaS is what's dying. For years, small businesses got pushed into the "nobody ever got fired for buying Salesforce" trap—sitting through endless demos with sales reps and paying thousands a month for bloated platforms where they only touch ten percent of the features.
+        Spending years in fast-moving spaces like crypto, infrastructure, and AI also teaches you healthy skepticism. You learn quickly how to spot fragile tools, protect client data and money, and build systems that still work reliably two years from now.
+      </p>
+    </div>
+  </section>
+
+  <!-- Why Small Businesses Overpay -->
+  <section class="px-4 md:px-6 lg:px-8 py-10 max-w-3xl border-t border-[var(--color-border)]">
+    <h2 class="text-[var(--color-text)]">
+      Why small businesses end up overpaying for bloated software
+    </h2>
+    <div class="mt-4 space-y-4 text-base text-[var(--color-text-body)] leading-relaxed max-w-2xl">
+      <p>
+        For years, small businesses got pushed into the “nobody ever got fired for buying Salesforce” trap—sitting through endless demos and paying thousands a month for bloated platforms where their team only touches ten percent of the features.
       </p>
       <p>
-        SaaS didn't die; it moved down a level. Now it makes sense to build sharp, niche software for specific trades, or to take a solid product and customize it directly around how a specific ten-person company operates.
+        Pairing nearly twenty years of software architecture with modern AI tooling changed that math. Today, a 10- or 20-person company doesn’t need an enterprise budget to run clean, custom-fit systems—or to replace a tangle of spreadsheets and overlapping subscriptions with software that actually matches how they work.
       </p>
       <p>
-        That's how <a href="/projects/cpa-relay" class="text-[var(--color-text)]">CPA Relay</a> started. My wife runs a <a href="https://ashleycruiser.com" target="_blank" rel="noopener" class="text-[var(--color-text)]">CPA firm</a>, and every practice management tool on the market got in her way during tax season. She walked me through the pain points and I built CPA Relay to her specs. I also run <a href="/projects/paypolka" class="text-[var(--color-text)]">PayPolka</a> for service business billing and <a href="/projects/krux-crm" class="text-[var(--color-text)]">Krux CRM</a> for small teams.
+        That’s how{" "}
+        <a href="/projects/cpa-relay" class="text-[var(--color-text)] font-medium">CPA Relay</a>{" "}
+        started. My wife runs a{" "}
+        <a
+          href="https://ashleycruiser.com"
+          target="_blank"
+          rel="noopener"
+          class="text-[var(--color-text)] font-medium"
+        >
+          CPA firm
+        </a>
+        , and every practice management tool on the market got in her way during tax season. She walked me through the bottlenecks and I built CPA Relay to her specs. I also built and run{" "}
+        <a href="/projects/paypolka" class="text-[var(--color-text)] font-medium">PayPolka</a>{" "}
+        for service business billing and{" "}
+        <a href="/projects/krux-crm" class="text-[var(--color-text)] font-medium">Krux CRM</a>{" "}
+        for small teams.
+      </p>
+    </div>
+  </section>
+
+  <!-- Websites, Search & Judgment -->
+  <section class="px-4 md:px-6 lg:px-8 py-10 max-w-3xl border-t border-[var(--color-border)]">
+    <h2 class="text-[var(--color-text)]">
+      When code gets cheap, judgment becomes the bottleneck
+    </h2>
+    <div class="mt-4 space-y-4 text-base text-[var(--color-text-body)] leading-relaxed max-w-2xl">
+      <p>
+        The website and search world is changing just as fast. AI has made it easy for anyone to spin up a passable site in an afternoon, and AI assistants are changing how buyers find local and specialized firms.
       </p>
       <p>
-        The website and SEO world is in just as much flux. AI has made it easy for anyone to spin up a passable website in an afternoon, and AI assistants are changing how people search. Honestly, that's great—nobody should pay an agency ten thousand dollars for a basic brochure site anymore. But when generating code and copy gets cheap, judgment becomes the bottleneck. Knowing how to migrate a domain without tanking ten years of search traffic, structuring clean static HTML that Google and AI crawlers actually read, and turning a messy business into clear pages that convert still takes experience.
+        Honestly, that’s a good thing—nobody should pay an agency ten thousand dollars for a basic brochure site anymore. But knowing how to migrate a domain without tanking ten years of search traffic, structuring your site so both Google and AI assistants actually understand and recommend your business, and turning a messy operation into clear pages that convert still takes real experience.
+      </p>
+    </div>
+  </section>
+
+  <!-- Working Together -->
+  <section class="px-4 md:px-6 lg:px-8 py-10 max-w-3xl border-t border-[var(--color-border)]">
+    <h2 class="text-[var(--color-text)]">
+      What it’s like to work with me
+    </h2>
+    <div class="mt-4 space-y-4 text-base text-[var(--color-text-body)] leading-relaxed max-w-2xl">
+      <p>
+        Whether we’re cutting bloated software subscriptions, automating repetitive admin work, modernizing your website and search presence, or keeping your IT and email systems running smoothly, you work directly with me—no account managers, no junior handoffs, and no finger-pointing between vendors.
       </p>
       <p>
-        When I take on outside client work—whether that's building or redesigning a website, handling SEO, customizing one of my existing products, or replacing a tangle of spreadsheets with a custom web app—you work directly with someone who has been doing this since 2007 and knows where the landmines are buried.
+        When I’m not working with clients or building software, you can usually find me somewhere up Millcreek Canyon. I also occasionally post on X as{" "}
+        <a
+          href="https://x.com/tiller_ing"
+          rel="me noopener"
+          target="_blank"
+          class="text-[var(--color-text)] font-medium"
+        >
+          @tiller_ing
+        </a>
+        .
       </p>
-      <p>
-        I occasionally post on X as <a href="https://x.com/tiller_ing" rel="me noopener" target="_blank" class="text-[var(--color-text)]">@tiller_ing</a>. If you want to talk, <a href="/contact" class="text-[var(--color-text)]">send me a note</a>.
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="px-4 md:px-6 lg:px-8 pt-4 pb-16 max-w-3xl">
+    <div class="p-7 sm:p-9 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)]">
+      <h2 class="text-[var(--color-text)]">
+        Want an honest second opinion on your tech stack?
+      </h2>
+      <p class="mt-2.5 text-sm sm:text-base text-[var(--color-text-body)] leading-relaxed max-w-xl">
+        Book a free 30-minute Tech Stack Review. We’ll look at what you’re paying for, what’s slowing your team down, and what’s actually worth fixing first—no pitch, no jargon.
       </p>
+      <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-4">
+        <a
+          href={bookingUrl}
+          class="inline-flex items-center justify-center px-5 py-3 rounded-md bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white text-sm font-semibold no-underline transition-colors"
+        >
+          Book a Free 30-Minute Tech Stack Review
+        </a>
+        <a
+          href="/contact"
+          class="text-sm font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+        >
+          Or send me a note &rarr;
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
