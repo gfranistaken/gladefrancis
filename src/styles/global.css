@@ -66,14 +66,16 @@
   /* Typography */
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  /* Colors: minimal, typography-focused palette */
-  --color-bg: #f7f7f7;
+  /* Colors: executive, light-mode advisory palette */
+  --color-bg: #f9f8f6;
   --color-surface: #ffffff;
-  --color-text: #1a1a1a;
-  --color-text-muted: #6b6b6b;
-  --color-border: #e5e5e5;
-  --color-accent: #1a1a1a;
-  --color-accent-hover: #333333;
+  --color-text: #162438;
+  --color-text-body: #2d3748;
+  --color-text-muted: #5a6577;
+  --color-border: #e5e7eb;
+  --color-accent: #1d5b47;
+  --color-accent-hover: #154535;
+  --color-accent-soft: #edf5f1;
 }
 
 :root {
@@ -87,6 +89,7 @@
     font-size: 17px;
     background-color: var(--color-bg);
     color: var(--color-text);
+    scroll-behavior: smooth;
     overflow-y: scroll;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

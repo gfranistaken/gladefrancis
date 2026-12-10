@@ -2,73 +2,376 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 
-const posts = (await getCollection("blog", ({ data }: CollectionEntry<"blog">) => !data.draft))
-  .sort((a: CollectionEntry<"blog">, b: CollectionEntry<"blog">) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+// TODO: Replace with your Calendly or Cal.com booking URL when ready
+const bookingUrl = "/contact";
+
+const featuredSlugs = new Set([
+  "anyone-can-build-a-website-now",
+  "saas-isnt-dead",
+  "you-cant-buy-a-mention",
+]);
+
+const posts = (
+  await getCollection("blog", ({ data }: CollectionEntry<"blog">) => !data.draft)
+)
+  .filter((post: CollectionEntry<"blog">) =>
+    featuredSlugs.has(post.id.replace(/\.md$/, ""))
+  )
+  .sort(
+    (a: CollectionEntry<"blog">, b: CollectionEntry<"blog">) =>
+      b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+
+const painPoints = [
+  {
+    title: "Subscription creep",
+    body: "Paying $500–$2,000+ a month for five different SaaS tools when your team only uses 20% of what they do—and still exports spreadsheets just to move data between them.",
+  },
+  {
+    title: "Manual busywork",
+    body: "Copying client info from emails to spreadsheets, chasing documents and signatures, or manually building invoices every week while billable work waits.",
+  },
+  {
+    title: "An outdated web presence & fragile email",
+    body: "A slow website that doesn't reflect the quality of your firm, client emails landing in spam, or wondering why competitors show up in Google and ChatGPT answers while you don't.",
+  },
+  {
+    title: "Vendor ping-pong",
+    body: "One person for your website, someone else for email, nobody owning your IT, and everyone pointing fingers when something breaks—leaving it back on your desk.",
+  },
+];
+
+const pillars = [
+  {
+    number: "01",
+    title: "Cut Software Bloat & Automate Busywork",
+    body: "I audit what you're paying for, eliminate redundant tools, and connect the systems you actually need. Where off-the-shelf software gets in your way, I build lightweight custom workflows and practical AI tools—with strict guardrails so your team stays in control.",
+  },
+  {
+    number: "02",
+    title: "Modern Websites, Email & Search (SEO + AI Search)",
+    body: "Anyone can spin up a generic website today, which makes getting found harder than ever. I build fast, clean websites, fix your email deliverability and domain setup, and structure your online presence so real customers find you on Google and in ChatGPT and AI search answers.",
+  },
+  {
+    number: "03",
+    title: "Ongoing Fractional Tech Partner",
+    body: "Instead of calling a different freelancer every time something breaks, you have a direct line to me. I handle ongoing site updates, IT oversight, vendor vetting before you sign contracts, and new automations every month so your tech keeps up as you grow.",
+  },
+];
+
+const builds = [
+  {
+    name: "CPA Relay",
+    subtitle: "Practice Management for Small CPA Firms",
+    href: "/projects/cpa-relay",
+    externalUrl: "https://cparelay.com",
+    domain: "cparelay.com",
+    problem:
+      "Small CPA firms were stuck choosing between messy email threads and bloated practice suites that confused clients, took weeks to configure, and nickel-and-dimed them for every e-signature.",
+    result:
+      "Built alongside my wife's CPA firm to her exact specs. Handles engagement letters, secure document collection, Form 8878/8879 e-signatures, client portals, and direct billing in one clean place—while letting firms keep the tax and accounting software they already trust.",
+  },
+  {
+    name: "PayPolka",
+    subtitle: "Estimating, Time Tracking & Invoicing",
+    href: "/projects/paypolka",
+    externalUrl: "https://paypolka.com",
+    domain: "paypolka.com",
+    problem:
+      "Service businesses were tired of constant software price hikes, client caps, and invoicing platforms that took an extra cut of every payment or held funds for days.",
+    result:
+      "Turns approved estimates into deposit and final invoices automatically, routes direct Stripe payments straight to your bank with zero platform cut, and lets you log hours or draft invoices in plain English using AI—with built-in guardrails so nothing ever sends without your approval.",
+  },
+  {
+    name: "Krux CRM",
+    subtitle: "Simple CRM for Small Teams",
+    href: "/projects/krux-crm",
+    externalUrl: "https://kruxcrm.com",
+    domain: "kruxcrm.com",
+    problem:
+      "Enterprise CRMs are built for massive sales floors with complex quotas and dashboards—leaving small teams who answer their own email to manage client relationships out of cluttered personal inboxes.",
+    result:
+      "Gives small teams a shared team inbox, clean contact timelines, recurring follow-up reminders, and spam-free website lead capture so nothing slips through the cracks when someone is out of the office.",
+  },
+];
+
+const steps = [
+  {
+    step: "Step 1",
+    badge: "Free",
+    title: "30-Minute Tech Stack Review",
+    body: "We hop on a quick call, look at your current software bill, website, and biggest time-wasters, and I'll tell you honestly where you're overpaying or losing hours—whether we work together or not.",
+  },
+  {
+    step: "Step 2",
+    badge: "2–4 Weeks · Fixed Price",
+    title: "The Quick-Win Sprint",
+    body: "We start with a focused, fixed-scope project. I knock out your highest-impact bottleneck—cutting software costs, fixing your site and email systems, or automating a painful weekly workflow—so you see immediate ROI.",
+  },
+  {
+    step: "Step 3",
+    badge: "$1,500–$4,000/mo",
+    title: "Fractional Tech Partner",
+    body: "Once your first win is live, I stay on as your dedicated tech partner. I maintain your systems, keep your site and SEO sharp, vet vendors before you sign contracts, and continuously build practical automations that save your team hours every week.",
+  },
+];
 ---
 
 <BaseLayout
-  title="Glade Francis"
-  description="Software developer in Salt Lake City. Founder of Struxr, CPA Relay, PayPolka, and Krux CRM."
+  title="Glade Francis — Fractional Tech & AI Partner for Small Businesses"
+  description="Fractional Tech & AI Partner helping professional services companies and small businesses cut software bloat, automate manual busywork, and modernize their websites, email, and IT."
 >
-  <section class="px-4 md:px-6 lg:px-6 pt-20 pb-10 lg:pt-36 max-w-2xl">
-    <h1 id="greeting">Greetings from the Wasatch Front.</h1>
-    <p class="mt-5 text-[var(--color-text-muted)] text-lg leading-relaxed">
-      I'm Glade. I run a software development shop called Struxr. For nearly twenty years I've built websites, handled SEO, and engineered web applications for small businesses. Today I spend most of my time building and running my own software products, while taking on select client work—custom software, fast websites, and search—for businesses that want an experienced hand in an industry that's changing fast.
+  <!-- 1. Hero Section -->
+  <section class="px-4 md:px-6 lg:px-8 pt-14 pb-16 lg:pt-28 lg:pb-20 max-w-3xl">
+    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+      Fractional Tech &amp; AI Partner &middot; Salt Lake City &amp; Remote
+    </p>
+
+    <h1 class="mt-4 text-[var(--color-text)]">
+      Stop overpaying for bloated software and messy tech.
+    </h1>
+
+    <p class="mt-5 text-[var(--color-text-body)] text-lg leading-relaxed max-w-2xl">
+      I help professional services companies and small businesses (5–30 employees) cut software bloat, automate manual busywork with practical AI, and keep their websites, email, and IT running smoothly—without hiring a full-time tech team.
+    </p>
+
+    <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+      <a
+        href={bookingUrl}
+        class="inline-flex items-center justify-center px-6 py-3.5 rounded-md bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white text-sm font-semibold no-underline transition-colors shadow-xs"
+      >
+        Book a Free 30-Minute Tech Stack Review
+      </a>
+      <a
+        href="#proof"
+        class="inline-flex items-center justify-center px-3 py-2 text-sm font-medium text-[var(--color-text)] hover:text-[var(--color-accent)] no-underline transition-colors"
+      >
+        See what I’ve built &darr;
+      </a>
+    </div>
+
+    <p class="mt-5 text-xs text-[var(--color-text-muted)] leading-relaxed max-w-xl">
+      Nearly 20 years building websites, SEO, and custom software for small businesses. One reliable partner—no agencies, no junior handoffs.
     </p>
   </section>
 
-  <script is:inline>
-    (() => {
-      const places = [
-        "the Wasatch Front",
-        "4,500 feet",
-        "the high desert",
-        "the base of the Rocky Mountains",
-        "somewhere in Little Cottonwood Canyon",
-        "somewhere up Millcreek Canyon",
-        "the Wasatch backcountry",
-        "red rock country",
-      ];
-      const el = document.getElementById("greeting");
-      if (el) {
-        const pick = places[Math.floor(Math.random() * places.length)];
-        el.textContent = `Greetings from ${pick}.`;
-      }
-    })();
-  </script>
+  <!-- 2. The Problem Section -->
+  <section class="px-4 md:px-6 lg:px-8 py-14 max-w-3xl border-t border-[var(--color-border)]">
+    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
+      The Problem
+    </p>
+    <h2 class="mt-2.5 text-[var(--color-text)]">
+      Most small businesses are drowning in tools that don’t talk to each other.
+    </h2>
+    <p class="mt-3 text-[var(--color-text-body)] text-base leading-relaxed">
+      You started a business to serve clients, not to spend your evenings fighting software. Yet most 5-to-30-person teams I work with are dealing with at least a few of these:
+    </p>
 
-  <section class="px-4 md:px-6 lg:px-6 py-8 max-w-2xl">
-    <div class="border-t border-[var(--color-border)] pt-8"></div>
-    <h2>What I'm building</h2>
-    <div class="mt-6 space-y-6">
-      <div>
-        <a href="/projects/cpa-relay" class="font-medium text-base text-[var(--color-text)]">CPA Relay</a>
-        <p class="mt-1 text-sm text-[var(--color-text-muted)] leading-relaxed">
-          Practice management for small CPA firms. My wife runs a firm and hated every option on the market, so I built this to her specs. Engagement letters, document collection, 8879 e-signatures, and billing.
-        </p>
-      </div>
-      <div>
-        <a href="/projects/paypolka" class="font-medium text-base text-[var(--color-text)]">PayPolka</a>
-        <p class="mt-1 text-sm text-[var(--color-text-muted)] leading-relaxed">
-          Estimating, time tracking, and invoicing for service businesses. Direct Stripe payments, an MCP connection to Claude and ChatGPT, and a lot of pain and experience using various invoicing apps for a decade.
-        </p>
-      </div>
-      <div>
-        <a href="/projects/krux-crm" class="font-medium text-base text-[var(--color-text)]">Krux CRM</a>
-        <p class="mt-1 text-sm text-[var(--color-text-muted)] leading-relaxed">
-          A simple CRM for small teams who answer their own email and don't want to manage an enterprise sales pipeline. Invite-only.
-        </p>
-      </div>
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {painPoints.map((item) => (
+        <div class="p-5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)]">
+          <h3 class="text-base font-semibold text-[var(--color-text)]">
+            {item.title}
+          </h3>
+          <p class="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed">
+            {item.body}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-7 text-base font-medium text-[var(--color-text)] leading-relaxed border-l-2 border-[var(--color-accent)] pl-4">
+      You don’t need another hyped-up “AI agency.” You need an experienced builder in your corner who makes your tech actually work for you.
+    </p>
+  </section>
+
+  <!-- 3. How I Help (The 3 Pillars) -->
+  <section
+    id="how-i-help"
+    class="px-4 md:px-6 lg:px-8 py-14 max-w-3xl border-t border-[var(--color-border)] scroll-mt-12"
+  >
+    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+      How I Help
+    </p>
+    <h2 class="mt-2.5 text-[var(--color-text)]">
+      One partner for the tech that actually runs your business.
+    </h2>
+    <p class="mt-3 text-[var(--color-text-body)] text-base leading-relaxed">
+      No 60-page strategy decks and no AI hype. Just clean systems that lower your overhead and give your team their time back.
+    </p>
+
+    <div class="mt-8 space-y-4">
+      {pillars.map((pillar) => (
+        <div class="p-6 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] flex flex-col sm:flex-row gap-4 sm:gap-6">
+          <span class="text-sm font-semibold text-[var(--color-accent)] tracking-wider shrink-0 pt-0.5">
+            {pillar.number}
+          </span>
+          <div>
+            <h3 class="text-base font-semibold text-[var(--color-text)]">
+              {pillar.title}
+            </h3>
+            <p class="mt-2 text-sm text-[var(--color-text-body)] leading-relaxed">
+              {pillar.body}
+            </p>
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 
-  <section class="px-4 md:px-6 lg:px-6 py-8 max-w-2xl">
-    <div class="border-t border-[var(--color-border)] pt-8"></div>
-    <h2>Writing</h2>
-    <div class="mt-6 space-y-4">
+  <!-- 4. Proof & Real-World Builds -->
+  <section
+    id="proof"
+    class="px-4 md:px-6 lg:px-8 py-14 max-w-3xl border-t border-[var(--color-border)] scroll-mt-12"
+  >
+    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+      Proof &amp; Real-World Builds
+    </p>
+    <h2 class="mt-2.5 text-[var(--color-text)]">
+      I don’t just advise—I build and ship real software.
+    </h2>
+    <p class="mt-3 text-[var(--color-text-body)] text-base leading-relaxed">
+      A lot of consultants talk about AI and software from a slide deck. I build and run production tools used by real businesses every day:
+    </p>
+
+    <div class="mt-8 space-y-5">
+      {builds.map((build) => (
+        <article class="p-6 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)]">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-semibold text-[var(--color-text)]">
+                <a
+                  href={build.href}
+                  class="text-[var(--color-text)] no-underline hover:underline"
+                >
+                  {build.name}
+                </a>
+              </h3>
+              <p class="text-xs font-medium text-[var(--color-text-muted)] mt-0.5">
+                {build.subtitle}
+              </p>
+            </div>
+            <a
+              href={build.externalUrl}
+              target="_blank"
+              rel="noopener"
+              class="text-xs font-medium text-[var(--color-accent)] hover:text-[var(--color-accent-hover)]"
+            >
+              {build.domain} &nearr;
+            </a>
+          </div>
+
+          <div class="mt-4 space-y-2.5 text-sm leading-relaxed">
+            <p class="text-[var(--color-text-muted)]">
+              <strong class="font-semibold text-[var(--color-text)]">The problem:</strong>{" "}
+              {build.problem}
+            </p>
+            <p class="text-[var(--color-text-body)]">
+              <strong class="font-semibold text-[var(--color-text)]">The result:</strong>{" "}
+              {build.result}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-6 p-4 rounded-lg bg-[var(--color-accent-soft)] border border-[var(--color-accent)]/20 text-sm text-[var(--color-text)] leading-relaxed">
+      <strong class="font-semibold text-[var(--color-accent)]">Bonus for retainer clients:</strong>{" "}
+      When we work together, we can often replace expensive third-party subscriptions with tools I’ve already built—saving you money from month one.
+    </div>
+  </section>
+
+  <!-- 5. How Working Together Works -->
+  <section
+    id="process"
+    class="px-4 md:px-6 lg:px-8 py-14 max-w-3xl border-t border-[var(--color-border)] scroll-mt-12"
+  >
+    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+      How It Works
+    </p>
+    <h2 class="mt-2.5 text-[var(--color-text)]">
+      Simple, low-risk, and built for busy owners.
+    </h2>
+    <p class="mt-3 text-[var(--color-text-body)] text-base leading-relaxed">
+      No long-term lock-ins before you’ve seen real results.
+    </p>
+
+    <div class="mt-8 space-y-4">
+      {steps.map((item) => (
+        <div class="p-6 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-text-muted)]">
+              {item.step}
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
+              {item.badge}
+            </span>
+          </div>
+          <h3 class="mt-2 text-base font-semibold text-[var(--color-text)]">
+            {item.title}
+          </h3>
+          <p class="mt-2 text-sm text-[var(--color-text-body)] leading-relaxed">
+            {item.body}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 6. About Glade -->
+  <section
+    id="about"
+    class="px-4 md:px-6 lg:px-8 py-14 max-w-3xl border-t border-[var(--color-border)] scroll-mt-12"
+  >
+    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+      About
+    </p>
+    <h2 class="mt-2.5 text-[var(--color-text)]">
+      Hi, I’m Glade Francis.
+    </h2>
+
+    <div class="mt-5 space-y-4 text-base text-[var(--color-text-body)] leading-relaxed max-w-2xl">
+      <p>
+        I’ve been building websites, handling SEO, and engineering software for small businesses in Salt Lake City since 2007 (operating as Struxr).
+      </p>
+      <p>
+        I see firsthand how frustrating bad software is for a small firm every tax season through my wife’s CPA practice. Watching bloated off-the-shelf platforms slow down a smart, busy team is what pushed me to build CPA Relay—and it’s the same lens I bring to every client I work with.
+      </p>
+      <p>
+        Over nearly twenty years, I’ve watched tech shift from “you need a massive budget to build custom tools” to a world where a 10-person business can run lean, custom-fit systems for a fraction of the cost—if you have the right person steering the ship. When I’m not helping business owners untangle their tech stacks, you can usually find me somewhere up Millcreek Canyon.
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. Selected Writing -->
+  <section
+    id="writing"
+    class="px-4 md:px-6 lg:px-8 py-14 max-w-3xl border-t border-[var(--color-border)] scroll-mt-12"
+  >
+    <div class="flex items-baseline justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+          Selected Writing
+        </p>
+        <h2 class="mt-2.5 text-[var(--color-text)]">
+          How I think about tech, AI, and small business.
+        </h2>
+      </div>
+      <a
+        href="/blog"
+        class="text-xs font-medium text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] shrink-0"
+      >
+        All writing &rarr;
+      </a>
+    </div>
+
+    <div class="mt-6 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
       {posts.map((post: CollectionEntry<"blog">) => (
-        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">
-          <a href={`/blog/${post.id.replace(/\.md$/, "")}`} class="text-base text-[var(--color-text)]">
+        <div class="py-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">
+          <a
+            href={`/blog/${post.id.replace(/\.md$/, "")}`}
+            class="text-base font-medium text-[var(--color-text)] hover:text-[var(--color-accent)] no-underline transition-colors"
+          >
             {post.data.title}
           </a>
           <time
@@ -83,6 +386,37 @@ const posts = (await getCollection("blog", ({ data }: CollectionEntry<"blog">) =
           </time>
         </div>
       ))}
+    </div>
+  </section>
+
+  <!-- 8. Final CTA Section -->
+  <section class="px-4 md:px-6 lg:px-8 pt-6 pb-16 max-w-3xl">
+    <div class="p-8 sm:p-10 rounded-xl bg-[var(--color-text)] text-white">
+      <h2 class="text-white">
+        Ready to get your tech working for you?
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-white/80 leading-relaxed max-w-xl">
+        Book a free 30-minute Tech Stack Review. No hard pitch, no jargon—just a straight conversation about your business, what’s slowing your team down, and what’s worth fixing first.
+      </p>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-4">
+        <a
+          href={bookingUrl}
+          class="inline-flex items-center justify-center px-6 py-3.5 rounded-md bg-white hover:bg-[#f0f4f8] text-[var(--color-text)] text-sm font-semibold no-underline transition-colors"
+        >
+          Book Your 30-Minute Review
+        </a>
+        <p class="text-xs text-white/75">
+          Prefer email? Drop me a note on the{" "}
+          <a
+            href="/contact"
+            class="text-white underline decoration-white/40 hover:decoration-white"
+          >
+            Contact page
+          </a>
+          —it goes straight to my inbox.
+        </p>
+      </div>
     </div>
   </section>
 </BaseLayout>
