@@ -2,6 +2,13 @@
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="px-4 md:px-6 lg:px-6 py-12 text-xs text-[var(--color-text-muted)]">
+<footer class="px-4 md:px-6 lg:px-8 py-12 text-xs text-[var(--color-text-muted)] flex flex-wrap items-center gap-x-4 gap-y-1">
   <p>&copy; {currentYear} Glade Francis</p>
+  <span aria-hidden="true">&middot;</span>
+  <p>
+    Call or text{" "}
+    <a href="tel:+13852401324" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)]">
+      (385) 240-1324
+    </a>
+  </p>
 </footer>

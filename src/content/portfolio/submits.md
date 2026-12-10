@@ -1,10 +1,10 @@
 ---
-title: "Submits - Fast Form Endpoints with Built-in Spam Filtering"
-description: "I built a form backend for websites: one URL per form and invisible spam filtering. It runs every contact form on Struxr and client sites."
+title: "Submits"
+description: "Fast website form endpoints with invisible spam filtering. Runs every contact form on Struxr and client sites."
 category: "web-app"
 date: 2026-08-04
+externalUrl: "https://submits.dev"
 order: 4
-draft: true
 ---
 
 Contact forms are a solved problem that few tools solve well.
