@@ -1,6 +1,6 @@
 ---
 title: "Submits"
-description: "Fast website form endpoints with invisible spam filtering. Runs every contact form on Struxr and client sites."
+description: "Fast website form endpoints with AI-powered spam filtering. Runs every contact form on Struxr and client sites."
 category: "web-app"
 date: 2026-08-04
 externalUrl: "https://submits.dev"
@@ -27,7 +27,7 @@ I wanted something between "build custom endpoints every time" and "pay monthly 
 
 Submits is a lightweight form backend. You register, receive an endpoint URL, and point your HTML form's `action` attribute at it. There are no scripts or third-party widgets to embed. Your form stays in plain HTML, styled however you want.
 
-Submissions hit the endpoint, pass through invisible spam filters, log to a dashboard, and forward directly to your inbox. Spam filtering runs silently: honeypot fields, origin locking, rate limiting, and optional Cloudflare Turnstile verification. Visitors never have to identify bicycles or traffic lights in photo grids.
+Submissions hit the endpoint, pass through invisible AI-powered spam filtering, log to a dashboard, and forward directly to your inbox. Spam filtering runs silently using AI classification alongside honeypot fields, origin locking, rate limiting, and optional Cloudflare Turnstile verification. Visitors never have to identify bicycles or traffic lights in photo grids.
 
 Each form also includes a hosted page with its own URL and QR code. This is useful for print materials, trade shows, or quick sign-ups where a full website is unnecessary.
 
